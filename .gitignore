@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+db.sqlite3
+.env
+.DS_Store
+# Raw Census download (only the compact data/us_places.csv is committed)
+data/*_Gaz_place_national.zip
