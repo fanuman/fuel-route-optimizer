@@ -6,6 +6,8 @@ def test_normalize_place_variants_match():
     assert normalize_place("Ft Worth") == normalize_place("Fort Worth")
     assert normalize_place("Mt. Vernon") == "MOUNT VERNON"
     assert normalize_place("Winston-Salem") == "WINSTON SALEM"
+    assert normalize_place("Cañon City") == normalize_place("Canon City")
+    assert normalize_place("Mc Dermitt") == normalize_place("McDermitt")
 
 
 def test_strip_gazetteer_suffix():

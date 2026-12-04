@@ -7,3 +7,4 @@ db.sqlite3
 .DS_Store
 # Raw Census download (only the compact data/us_places.csv is committed)
 data/*_Gaz_place_national.zip
+data/geocode_cache.tmp

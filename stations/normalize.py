@@ -2,6 +2,7 @@
 "Saint Louis" all match. Pure Python, no Django."""
 
 import re
+import unicodedata
 
 US_STATES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
@@ -37,9 +38,12 @@ _GAZ_SUFFIX = re.compile(
 
 
 def normalize_place(name: str) -> str:
-    s = name.upper().replace("&", " AND ")
+    # "Cañon City" -> "Canon City" (Census uses accents, the price list doesn't).
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    s = s.upper().replace("&", " AND ")
     s = re.sub(r"[.'`’]", "", s)
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
+    s = re.sub(r"\bMC\s+", "MC", s)  # "Mc Dermitt" -> "MCDERMITT"
     tokens = [_TOKEN_MAP.get(t, t) for t in s.split()]
     return " ".join(tokens)
 
