@@ -89,8 +89,9 @@ REST_FRAMEWORK = {
 
 # --- Trip / routing settings -------------------------------------------------
 ORS_API_KEY = os.getenv("ORS_API_KEY", "")
-ORS_BASE_URL = os.getenv("ORS_BASE_URL", "https://api.openrouteservice.org")
-ORS_PROFILE = os.getenv("ORS_PROFILE", "driving-car")
+ORS_BASE_URL = os.getenv("ORS_BASE_URL", "https://api.heigit.org")
+ORS_PROFILE = os.getenv("ORS_PROFILE", "driving-hgv")  # heavy goods vehicle (truck)
+ORS_SNAP_RADIUS_METERS = int(os.getenv("ORS_SNAP_RADIUS_METERS", "5000"))
 ORS_TIMEOUT_SECONDS = float(os.getenv("ORS_TIMEOUT_SECONDS", "15"))
 
 VEHICLE_RANGE_MILES = float(os.getenv("VEHICLE_RANGE_MILES", "500"))
