@@ -59,13 +59,13 @@ def densify(coords_lnglat: np.ndarray, max_step_miles: float = 0.5) -> np.ndarra
         return coords
     seg = haversine_miles(coords[:-1, 1], coords[:-1, 0], coords[1:, 1], coords[1:, 0])
     pieces = np.maximum(1, np.ceil(seg / max_step_miles).astype(int))
-    out = []
-    for i, n in enumerate(pieces):
-        a, b = coords[i], coords[i + 1]
-        t = np.arange(n)[:, None] / n  # 0, 1/n, ... (excludes the end point)
-        out.append(a + (b - a) * t)
-    out.append(coords[-1:])
-    return np.vstack(out)
+    # Vectorised: for segment i we emit `pieces[i]` points at fractions
+    # 0, 1/n, 2/n, ... (the segment's end is the next segment's start).
+    seg_idx = np.repeat(np.arange(len(pieces)), pieces)
+    first_out = np.repeat(np.cumsum(pieces) - pieces, pieces)
+    t = (np.arange(len(seg_idx)) - first_out) / pieces[seg_idx]
+    a, b = coords[seg_idx], coords[seg_idx + 1]
+    return np.vstack((a + (b - a) * t[:, None], coords[-1:]))
 
 
 def cumulative_miles(coords_lnglat: np.ndarray) -> np.ndarray:
