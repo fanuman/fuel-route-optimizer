@@ -56,8 +56,12 @@
   <script>
     const data = JSON.parse(document.getElementById("route-geojson").textContent);
     const map = L.map("map");
+    // OSM's tile policy requires a Referer header. Django's default
+    // Referrer-Policy (same-origin) strips it for cross-site requests, which
+    // OSM answers with 403 "Access blocked", so send the page's origin.
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"
+      maxZoom: 18, attribution: "&copy; OpenStreetMap contributors",
+      referrerPolicy: "strict-origin-when-cross-origin"
     }).addTo(map);
 
     // Station names come from data: escape before putting them in HTML.
