@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "drf_spectacular",
     "stations",
     "routing",
 ]
@@ -86,6 +87,18 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "UNAUTHENTICATED_USER": None,
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# OpenAPI schema + Swagger UI at /api/docs/
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Fuel Route Optimizer API",
+    "DESCRIPTION": (
+        "Plan a US truck trip: route, cheapest fuel stops (500-mile range, 10 mpg) "
+        "and total fuel cost. One routing API call per request; repeats are cached."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 # --- Trip / routing settings -------------------------------------------------

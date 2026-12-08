@@ -165,3 +165,12 @@ def test_ors_errors_map_to_clear_statuses(settings):
             with pytest.raises(ors.RoutingError) as err:
                 ors.directions(40.0, -105.0, 40.0, -95.0)
         assert err.value.status == expected
+
+
+@pytest.mark.django_db
+def test_api_docs_and_schema(client):
+    schema = client.get("/api/schema/")
+    assert schema.status_code == 200
+    assert b"/api/route/" in schema.content
+    assert client.get("/api/docs/").status_code == 200
+    assert client.get("/").status_code in (301, 302)

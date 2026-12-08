@@ -8,7 +8,7 @@ A Django REST API that takes a start and finish location in the USA and returns:
 
 > **Demo video (Loom):** _link here_
 
-Built with Django 6.1.4, Django REST Framework 3.18.3, numpy and scipy.
+Built with Django 6.1.4, Django REST Framework 3.18.3, drf-spectacular (Swagger UI), numpy and scipy.
 
 The routing API is called **once per request**, and not at all for a repeated trip or for opening
 its map (both are cached). Everything else runs in memory in about 20 ms.
@@ -38,8 +38,10 @@ curl -X POST http://127.0.0.1:8000/api/route/ \
   -d '{"start": "New York, NY", "finish": "Los Angeles, CA"}'
 ```
 
-Open `map.url` from the response in a browser to see the route and the numbered fuel stops.
-A Postman collection is in `postman_collection.json`.
+**Try it in the browser:** open http://127.0.0.1:8000/api/docs/ (Swagger UI). Pick an example on
+`POST /api/route/`, click *Try it out* → *Execute*. Then open `map.url` from the response to see the
+route and the numbered fuel stops. The OpenAPI schema is at `/api/schema/`; a Postman collection is
+in `postman_collection.json`.
 
 Tests (no network needed; the routing API is mocked):
 
